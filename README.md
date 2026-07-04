@@ -4,7 +4,7 @@ Forensic analysis of **3.83 million Italian public tenders (€2.16 trillion,
 2022–2025)** from ANAC open data, screened for procurement red flags and
 served in a fully interactive React dashboard.
 
-**Live dashboard**: _(Vercel link)_ · Companion projects:
+**Live dashboard**: https://appalti-redflags.vercel.app · Companion projects:
 [energy-grid-italy](https://github.com/pruthvirajsinhpunada/energy-grid-italy) ·
 [metro-housing-milan](https://github.com/pruthvirajsinhpunada/metro-housing-milan)
 
