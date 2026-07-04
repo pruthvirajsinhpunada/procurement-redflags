@@ -264,12 +264,16 @@ export default function App() {
                   width={150}
                   stroke="#7d7b72"
                   fontSize={11}
+                  interval={0}
+                  tickFormatter={(r: string) =>
+                    r.replace("SEZIONE REGIONALE ", "").replace("PROVINCIA AUTONOMA DI ", "P.A. ")
+                  }
                 />
                 <Tooltip
                   content={<Tip fmt={eur} />}
                   cursor={{ fill: "rgba(255,255,255,0.03)" }}
                 />
-                <Bar
+                <Bar isAnimationActive={false}
                   dataKey="v"
                   name="total value"
                   radius={[0, 4, 4, 0]}
@@ -303,7 +307,7 @@ export default function App() {
                 <YAxis stroke="#7d7b72" fontSize={12} tickFormatter={num} />
                 <Tooltip content={<Tip />} />
                 {PROCS.filter((p) => procs.includes(p)).map((p) => (
-                  <Area
+                  <Area isAnimationActive={false}
                     key={p}
                     dataKey={p}
                     stackId="1"
@@ -345,12 +349,12 @@ export default function App() {
                 <YAxis stroke="#7d7b72" fontSize={12} tickFormatter={num} />
                 <Tooltip
                   content={<Tip fmt={num} />}
-                  labelFormatter={(b: number) => `€${b}k–${b + 1}k`}
+                  labelFormatter={(b) => `€${Number(b)}k–${Number(b) + 1}k`}
                 />
                 <ReferenceLine x={39} stroke="#e5484d" strokeDasharray="4 3" />
                 <ReferenceLine x={139} stroke="#e5484d" strokeDasharray="4 3" />
                 <ReferenceLine x={214} stroke="#e5484d" strokeDasharray="4 3" />
-                <Bar dataKey="n" name="lots" fill="#3987e5" radius={[2, 2, 0, 0]}>
+                <Bar isAnimationActive={false} dataKey="n" name="lots" fill="#3987e5" radius={[2, 2, 0, 0]}>
                   {bunchingBars.map((e) => (
                     <Cell
                       key={e.b}
@@ -393,7 +397,7 @@ export default function App() {
                   cursor={{ fill: "rgba(255,255,255,0.03)" }}
                 />
                 {PROCS.filter((p) => procs.includes(p)).map((p) => (
-                  <Bar key={p} dataKey={p} stackId="1" name={p} fill={PROC_COLOR[p]} />
+                  <Bar isAnimationActive={false} key={p} dataKey={p} stackId="1" name={p} fill={PROC_COLOR[p]} />
                 ))}
               </BarChart>
             </ResponsiveContainer>
